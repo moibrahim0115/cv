@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Mohamed Ibrahim — Full-Stack Engineer and AI Developer. Selected software projects, enterprise systems, skills and contact information.">
     <title>Mohamed Ibrahim — Software Engineer</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=Syne:wght@700;800&display=swap" rel="stylesheet">
@@ -818,15 +819,64 @@
         [data-theme="light"] .ci,[data-theme="light"] .cf,
         [data-theme="light"] .sk{background:#fff}
         [data-theme="light"] .photo-frame{background:#ddd}
-    </style>
+    
+/* PORTRAIT / MOTION EDITION — progressive enhancement, no runtime libraries */
+body::before{opacity:.3}
+#home>.wrap{width:100%}
+@media(max-width:980px){.nav-links{display:none}.burger{display:flex}}
+
+:root{--t2:#a2a8b3;--t3:#747d8b;--motion:cubic-bezier(.22,1,.36,1)}
+[data-theme="light"]{--t2:#4c5560;--t3:#68727f}
+#home{min-height:calc(100svh - var(--nav-h));padding:clamp(2.5rem,4vw,4rem) 0 3rem}
+.hero-grid{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(2rem,5vw,5rem)}
+.hero-name{font-size:clamp(3.3rem,7.1vw,6.4rem);line-height:.96}
+.hero-name .hollow{-webkit-text-stroke:1.5px #abb2b970}
+.hero-bio{font-size:1rem;max-width:56ch}.hero-role{line-height:1.7}
+.photo-col{min-width:0;width:100%;max-width:470px;justify-self:center;position:relative;--rx:0deg;--ry:0deg;--mx:0px;--my:0px;--scroll:0px}
+.portrait-stage{position:relative;isolation:isolate;aspect-ratio:1/1.03;overflow:visible;perspective:1000px;display:grid;place-items:center}
+.portrait-art{position:absolute;inset:0;transform:rotateX(var(--rx)) rotateY(var(--ry));transition:transform .5s var(--motion);transform-style:preserve-3d}
+.portrait-halo{position:absolute;inset:8% 1% 9%;border-radius:50%;background:radial-gradient(ellipse at 48% 52%,var(--acid-dim),transparent 69%);opacity:.9;pointer-events:none}
+.portrait-orbit{position:absolute;inset:9% 9% 11%;border:1px solid var(--border-hi);border-radius:50%;transform:rotate(-18deg) scaleY(.87);pointer-events:none}
+.portrait-orbit::before{content:'';position:absolute;inset:9%;border:1px dashed var(--border-hi);border-radius:50%}
+.portrait-orbit::after{content:'';position:absolute;top:10%;left:18%;height:6px;width:6px;border-radius:50%;background:var(--acid);box-shadow:0 0 14px var(--acid)}
+.portrait-grid{position:absolute;inset:7%;background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:30px 30px;mask-image:radial-gradient(ellipse,#000 10%,transparent 70%);pointer-events:none}
+.portrait-ring-svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.65;color:var(--acid)}
+.photo-frame{position:absolute;inset:0;overflow:visible;aspect-ratio:auto;border:0;border-radius:0;background:none!important;transform:translate3d(var(--mx),calc(var(--my) + var(--scroll)),0);transition:transform .55s var(--motion)}
+.photo-frame::after{display:none}.photo-frame img{position:absolute;bottom:4%;left:5%;width:90%;height:94%;object-fit:cover;object-position:50% 36%;filter:grayscale(12%) contrast(1.03);mask-image:radial-gradient(ellipse 75% 70% at 50% 39%,#000 45%,#000d 66%,transparent 99%);transition:filter .5s var(--motion),transform .65s var(--motion)}
+.photo-frame.cutout img{left:-2%;width:104%;height:112%;bottom:2%;object-fit:contain;object-position:center bottom;mask-image:linear-gradient(#000 0%,#000 84%,transparent 100%);filter:drop-shadow(0 14px 22px #0003)}
+.portrait-stage:hover .photo-frame img{transform:scale(1.035);filter:grayscale(0%) contrast(1.04)}
+.portrait-stage:hover .photo-frame.cutout img{filter:drop-shadow(0 14px 24px var(--acid-glow))}
+.portrait-fallback{position:absolute;inset:16% 15% 18%;display:grid;place-content:center;text-align:center;border-radius:50%;border:1px solid var(--border);background:radial-gradient(circle at 35% 25%,var(--ink-raised),var(--ink));color:var(--acid);font:800 clamp(3rem,8vw,6rem) var(--display);letter-spacing:-.08em;z-index:-1}
+.portrait-fallback small{font:400 .62rem var(--mono);letter-spacing:.12em;color:var(--t2);margin-top:.5rem}
+.photo-col[data-photo="loaded"] .portrait-fallback{visibility:hidden}
+.portrait-meta{position:absolute;z-index:3;font:400 .63rem var(--mono);letter-spacing:.08em;color:var(--t2);display:flex;align-items:center;gap:8px;pointer-events:none}
+.portrait-meta.top{top:6%;left:1%}.portrait-meta.bottom{bottom:6%;right:0%}.portrait-meta i{width:5px;height:5px;border-radius:50%;background:var(--acid);display:block}
+.portrait-index{position:absolute;bottom:10%;left:2%;font:400 .6rem var(--mono);color:var(--acid);writing-mode:vertical-rl;transform:rotate(180deg);letter-spacing:.14em}
+.photo-col .stats{margin-top:0;border:0;border-top:1px solid var(--border);border-radius:0;padding-top:1.1rem;gap:0;overflow:visible}.stat{padding:.45rem .3rem}.stat-n{font-size:1.45rem}.stat-l{font-size:.66rem}
+.hero-grid .fi:first-child{transition-delay:0s}.fi{transition:opacity .72s var(--motion),transform .72s var(--motion)}
+body:not(.motion-ready) .fi{opacity:1;transform:none}
+.motion-ready .hero-name .solid,.motion-ready .hero-name .hollow{animation:headline-in .9s var(--motion) both}.motion-ready .hero-name .hollow{animation-delay:.09s}
+@keyframes headline-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.portrait-orbit::after{animation:signal-breathe 3.5s ease-in-out infinite}@keyframes signal-breathe{50%{opacity:.4;box-shadow:0 0 3px var(--acid)}}
+.scroll-progress{position:fixed;top:0;left:0;height:2px;width:100%;transform:scaleX(0);transform-origin:left;background:var(--acid);z-index:1000;pointer-events:none}
+:focus-visible{outline:2px solid var(--acid);outline-offset:4px}.top-btn:not(.show){pointer-events:none;visibility:hidden}
+.ec2-preview{overflow:auto;overscroll-behavior:contain}.ec2:focus-within .ec2-preview{transform:none}.ec2-arrow:focus-visible,.ec2-dots:focus-within{opacity:1}
+[data-theme="light"] .btn-fill,[data-theme="light"] .btn-send,[data-theme="light"] .top-btn{color:#fff}[data-theme="light"] .btn-fill:hover,[data-theme="light"] .btn-send:hover,[data-theme="light"] .top-btn:hover{background:#246819;color:#fff}
+[data-theme="light"] .term .tc{color:#f1f5f9}[data-theme="light"] .term .tp,[data-theme="light"] .term .to{color:#b8f566}
+@media(max-width:1024px){.hero-grid{gap:2.5rem;grid-template-columns:minmax(0,1fr) minmax(0,.8fr)}.hero-name{font-size:clamp(3rem,7vw,5.4rem)}}
+@media(max-width:768px){#home{padding:2.5rem 0 3.5rem}.hero-grid{grid-template-columns:1fr;gap:1.8rem}.photo-col{max-width:min(72vw,300px);order:-1}.portrait-stage{aspect-ratio:1/1}.hero-name{font-size:clamp(2.8rem,10vw,4.5rem)}.hero-bio{max-width:100%;text-align:left;font-size:.92rem}.hero-role{font-size:.73rem}.portrait-meta{font-size:.55rem}.photo-col .stats{padding-top:.7rem}.stat-n{font-size:1.2rem}.stat-l{font-size:.59rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.fi{opacity:1!important;transform:none!important}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.portrait-art,.photo-frame,.photo-frame img{transform:none!important}}
+
+</style>
 </head>
 <body data-theme="dark">
 
+<div class="scroll-progress" aria-hidden="true"></div>
 <div class="glow glow-1"></div>
 <div class="glow glow-2"></div>
 <div class="notif" id="notif"></div>
 
-<audio id="bg-audio" preload="auto" loop style="display:none">
+<audio id="bg-audio" preload="none" loop style="display:none">
     <source src="background-sound.mp3" type="audio/mpeg">
     <source src="background-sound.wav" type="audio/wav">
     <source src="background-sound.ogg" type="audio/ogg">
@@ -863,7 +913,7 @@
                     <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/>
                 </svg>
             </button>
-            <button class="burger" id="burger" aria-label="Menu">
+            <button class="burger" id="burger" aria-label="Menu" aria-controls="drawer" aria-expanded="false">
                 <span></span><span></span><span></span>
             </button>
         </div>
@@ -912,16 +962,22 @@
                     <a href="https://linkedin.com/in/mohamed-ibrahim-9b7192265" target="_blank" rel="noopener noreferrer" class="soc-btn" title="LinkedIn">
                         <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
                     </a>
-                    <a href="https://wa.me/+201065425635" target="_blank" rel="noopener noreferrer" class="soc-btn" title="WhatsApp">
+                    <a href="https://wa.me/201065425635" target="_blank" rel="noopener noreferrer" class="soc-btn" title="WhatsApp">
                         <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
                     </a>
                 </div>
             </div>
             <div class="photo-col fi" style="transition-delay:.2s">
-                <div style="position:relative">
-                    <span class="code-lbl t">&lt;Engineer /&gt;</span>
-                    <div class="photo-frame"><img src="me.jpg" alt="Mohamed Ibrahim"></div>
-                    <span class="code-lbl b">Cairo, Egypt</span>
+                <div class="portrait-stage" id="portraitStage">
+                    <div class="portrait-art" aria-hidden="true">
+                        <div class="portrait-halo"></div><div class="portrait-grid"></div><div class="portrait-orbit"></div>
+                        <svg class="portrait-ring-svg" viewBox="0 0 400 400" fill="none"><circle cx="200" cy="200" r="158" stroke="currentColor" stroke-opacity=".15" stroke-dasharray="2 9"/><path d="M48 130A168 168 0 0 1 155 38M245 362A168 168 0 0 0 354 270" stroke="currentColor" stroke-opacity=".55" stroke-width="1.2"/><path d="M28 200h14m316 0h14M200 28v14m0 316v14" stroke="currentColor" stroke-opacity=".65"/></svg>
+                    </div>
+                    <div class="portrait-fallback" aria-hidden="true">MI<small>PORTRAIT</small></div>
+                    <div class="photo-frame" id="portraitFrame"><img id="portraitImage" src="me.jpg" alt="Mohamed Ibrahim" decoding="async" fetchpriority="high"></div>
+                    <span class="portrait-meta top"><i></i>&lt;Engineer /&gt;</span>
+                    <span class="portrait-meta bottom"><i></i>Cairo, Egypt</span>
+                    <span class="portrait-index" aria-hidden="true">01 / PERSONAL PROFILE</span>
                 </div>
                 <div class="stats">
                     <div class="stat"><span class="stat-n">5+</span><div class="stat-l">Years</div></div>
@@ -1479,7 +1535,7 @@
                 <p class="c-intro">Interested in collaboration or have a project in mind? I respond to every message personally — let's build something great together.</p>
                 <div class="ci">
                     <div class="ci-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
-                    <div><div class="ci-lbl">Email</div><div class="ci-val"><a href="yznmoibrahim@icloud.com">yznmoibrahim@icloud.com</a></div></div>
+                    <div><div class="ci-lbl">Email</div><div class="ci-val"><a href="mailto:yznmoibrahim@icloud.com">yznmoibrahim@icloud.com</a></div></div>
                 </div>
                 <div class="ci">
                     <div class="ci-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
@@ -1525,7 +1581,7 @@
             <div class="foot-soc">
                 <a href="https://github.com/moibrahim0115" target="_blank" rel="noopener noreferrer" title="GitHub"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/></svg></a>
                 <a href="https://linkedin.com/in/mohamed-ibrahim-9b7192265" target="_blank" rel="noopener noreferrer" title="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
-                <a href="https://wa.me/+201065425635" target="_blank" rel="noopener noreferrer" title="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg></a>
+                <a href="https://wa.me/201065425635" target="_blank" rel="noopener noreferrer" title="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg></a>
             </div>
         </div>
     </div>
@@ -1538,30 +1594,31 @@
 <script>
 /* THEME */
 const themeBtn=document.getElementById('themeBtn'),themeIco=document.getElementById('theme-ico');
-let theme=localStorage.getItem('theme')||'dark';
+const readPref=(k)=>{try{return localStorage.getItem(k)}catch{return null}};
+const writePref=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
+let theme=readPref('theme')==='light'?'light':'dark';
 applyTheme(theme);
 function applyTheme(t){
-    document.body.setAttribute('data-theme',t);
+    document.body.setAttribute('data-theme',t);themeBtn.setAttribute('aria-label','Switch to '+(t==='dark'?'light':'dark')+' theme');
     themeIco.innerHTML=t==='dark'
         ?'<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>'
         :'<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>';
 }
-themeBtn.addEventListener('click',()=>{theme=theme==='dark'?'light':'dark';localStorage.setItem('theme',theme);applyTheme(theme);});
+themeBtn.addEventListener('click',()=>{theme=theme==='dark'?'light':'dark';writePref('theme',theme);applyTheme(theme);});
 
 /* AUDIO */
 const audio=document.getElementById('bg-audio'),muteBtn=document.getElementById('muteBtn'),muteIco=document.getElementById('mute-ico');
-let muted=localStorage.getItem('isMuted')==='true';
+let muted=true; // explicit user opt-in on each visit
 audio.volume=.25;audio.muted=muted;renderMute();
 function renderMute(){
-    muteBtn.classList.toggle('muted',muted);
+    muteBtn.classList.toggle('muted',muted);muteBtn.setAttribute('aria-pressed',String(!muted));muteBtn.setAttribute('aria-label',muted?'Enable background audio':'Mute background audio');
     muteIco.innerHTML=muted
         ?'<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/>'
         :'<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/>';
 }
 function tryPlay(){if(!muted)audio.play().catch(()=>{})}
-muteBtn.addEventListener('click',()=>{muted=!muted;audio.muted=muted;localStorage.setItem('isMuted',muted);renderMute();if(!muted)tryPlay();});
-document.addEventListener('click',tryPlay,{once:true});
-setTimeout(tryPlay,600);
+muteBtn.addEventListener('click',()=>{muted=!muted;audio.muted=muted;writePref('isMuted',muted);renderMute();if(!muted)tryPlay();});
+
 
 /* NAVBAR */
 const nav=document.getElementById('nav');
@@ -1579,14 +1636,14 @@ window.addEventListener('scroll',()=>{
 const burger=document.getElementById('burger'),drawer=document.getElementById('drawer');
 let dOpen=false;
 burger.addEventListener('click',()=>{
-    dOpen=!dOpen;
+    dOpen=!dOpen;burger.setAttribute('aria-expanded',String(dOpen));
     drawer.style.display='block';
     setTimeout(()=>drawer.classList.toggle('open',dOpen),10);
     const [a,b,c]=burger.querySelectorAll('span');
     if(dOpen){a.style.transform='translateY(6px) rotate(45deg)';b.style.opacity='0';c.style.transform='translateY(-6px) rotate(-45deg)';}
-    else resetB();
+    else closeD();
 });
-function closeD(){dOpen=false;drawer.classList.remove('open');setTimeout(()=>{drawer.style.display='none';},260);resetB();}
+function closeD(){dOpen=false;burger.setAttribute('aria-expanded','false');drawer.classList.remove('open');setTimeout(()=>{if(!dOpen)drawer.style.display='none';},260);resetB();}
 function resetB(){burger.querySelectorAll('span').forEach(s=>{s.style.transform='';s.style.opacity='';})}
 
 /* SCROLL TOP */
@@ -1594,7 +1651,7 @@ document.getElementById('topBtn').addEventListener('click',()=>window.scrollTo({
 
 /* FADE IN */
 document.querySelectorAll('.fi').forEach(el=>{
-    new IntersectionObserver((e)=>{e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('in');});},{threshold:0.08}).observe(el);
+    if('IntersectionObserver' in window){const obs=new IntersectionObserver((e)=>{e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');obs.unobserve(x.target)}});},{threshold:0.08});obs.observe(el)}else el.classList.add('in');
 });
 
 /* ENTERPRISE CAROUSEL */
@@ -1633,7 +1690,7 @@ document.querySelectorAll('.ec2-carousel').forEach(car=>{
         }
         car.querySelector('.ec2-prev').addEventListener('click',e=>{e.stopPropagation();go(cur-1);reset();});
         car.querySelector('.ec2-next').addEventListener('click',e=>{e.stopPropagation();go(cur+1);reset();});
-        function start(){if(slides.length>1)timer=setInterval(()=>go(cur+1),3500);}
+        function start(){clearInterval(timer);if(slides.length>1&&!matchMedia('(prefers-reduced-motion: reduce)').matches)timer=setInterval(()=>go(cur+1),3500);}
         function reset(){clearInterval(timer);start();}
         new IntersectionObserver(([e])=>{if(e.isIntersecting)start();else clearInterval(timer);}).observe(car);
     });
@@ -1653,14 +1710,31 @@ form.addEventListener('submit',async(e)=>{
     sendBtn.disabled=true;
     try{
         await fetch('https://formsubmit.co/moibrahim115@outlook.com',{method:'POST',body:new FormData(form),mode:'no-cors'});
-        toast('Message sent successfully!','ok','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>');
-        form.reset();
+        toast('Request submitted; delivery is not verified.','ok','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>');
+        // Opaque response: keep form values until delivery is confirmed.
     }catch{
         toast('Failed to send. Please try again.','err','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>');
     }finally{
         setTimeout(()=>{sendBtn.innerHTML=orig;sendBtn.disabled=false;},1600);
     }
 });
+
+/* Portrait depth: decorative layer and portrait travel at different rates. */
+(() => {
+ const stage=document.getElementById('portraitStage'), col=stage.closest('.photo-col'), img=document.getElementById('portraitImage'), frame=document.getElementById('portraitFrame');
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ const mark=()=>{const ok=img.complete&&img.naturalWidth>0;col.dataset.photo=ok?'loaded':'missing';img.style.visibility=ok?'visible':'hidden'};
+ img.addEventListener('load',mark);img.addEventListener('error',mark);mark();
+ // Optional transparent portrait asset. Original me.jpg remains the default fallback.
+ const cut=new Image();cut.onload=()=>{frame.classList.add('cutout');img.src=cut.src};cut.src='me-cutout.webp';
+ document.body.classList.add('motion-ready');
+ stage.addEventListener('pointermove',e=>{if(reduced.matches||e.pointerType==='touch')return;const r=stage.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;col.style.setProperty('--rx',`${-y*9}deg`);col.style.setProperty('--ry',`${x*9}deg`);col.style.setProperty('--mx',`${x*18}px`);col.style.setProperty('--my',`${y*14}px`)});
+ stage.addEventListener('pointerleave',()=>{['--rx','--ry'].forEach(k=>col.style.setProperty(k,'0deg'));['--mx','--my'].forEach(k=>col.style.setProperty(k,'0px'))});
+ let scheduled=false;const update=()=>{scheduled=false;const max=document.documentElement.scrollHeight-innerHeight;document.querySelector('.scroll-progress').style.transform=`scaleX(${max>0?scrollY/max:0})`;col.style.setProperty('--scroll',`${reduced.matches?0:Math.min(scrollY*.055,19)}px`)};
+ addEventListener('scroll',()=>{if(!scheduled){scheduled=true;requestAnimationFrame(update)}},{passive:true});update();
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&dOpen)closeD()});
+})();
+
 </script>
 </body>
 </html>
